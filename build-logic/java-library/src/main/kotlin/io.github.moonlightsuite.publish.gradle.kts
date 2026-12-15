@@ -1,5 +1,3 @@
-import com.vanniktech.maven.publish.SonatypeHost
-
 plugins {
     id("io.github.moonlightsuite.java-library")
     id("com.vanniktech.maven.publish")
@@ -21,7 +19,8 @@ val projectGroup: String = providers.gradleProperty("project.group").get()
 mavenPublishing {
     coordinates(projectGroup, "${rootProject.name}-${project.name}", projectVersion)
 
-    publishToMavenCentral(SonatypeHost.S01, automaticRelease = true)
+    // Sonatype's Central Portal (OSSRH, the old host, was shut down in June 2025)
+    publishToMavenCentral(automaticRelease = true)
 
     signAllPublications()
 
