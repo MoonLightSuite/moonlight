@@ -95,7 +95,7 @@ public class EscapeAlgorithm<E, M, R> {
                                 Map<Integer, Map<Integer, R>> neighboursDistanceMap) {
         for (int neighbour : getIncomingEdgesLocations(source)) {
             R oldV = getCurrentMinimalDistance(neighbour, target);
-            R selfV = getCurrentMinimalDistance(source, source);
+            R selfV = getCurrentMinimalDistance(source, target);
             R newV = combine(oldV, spatialSignal.apply(neighbour), selfV);
             if (!signalDomain.equalTo(newV, oldV)) {
                 extendedNeighbourhood.add(new Pair<>(neighbour, target));

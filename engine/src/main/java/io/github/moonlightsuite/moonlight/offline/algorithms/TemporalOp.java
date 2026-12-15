@@ -76,9 +76,8 @@ public class TemporalOp {
                                                   BinaryOperator<T> op, T init)
     {
         if (interval == null) {
-            BooleanOp<T, T> booleanOp = new BooleanOp<>();
-            return booleanOp.applyUnary(signal, x -> op.apply(x, init));
-//            return signal.iterateForward(op , init);
+            BooleanOp<T, T> booleanOp = new BooleanOp<>(true);
+            return booleanOp.applyUnaryWithBound(signal, op, init);
         } else {
             SlidingWindow<T> sw = new SlidingWindow<>(interval.getStart(),
                                                       interval.getEnd(),

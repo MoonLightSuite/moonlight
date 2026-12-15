@@ -15,7 +15,7 @@ public class MfrSignal<T> extends STSignal<T> {
 
     public MfrSignal(int size, IntFunction<Signal<T>> generator) {
         super(size, generator);
-        this.locations = IntStream.range(1, size).toArray();
+        this.locations = IntStream.range(0, size).toArray();
     }
 
     public MfrSignal(int size, IntFunction<Signal<T>> generator,

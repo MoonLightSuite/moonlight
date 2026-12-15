@@ -101,8 +101,11 @@ class ReduceOpTest {
         var innerResult = r2.computeUnary(locSet, l -> basicSignal(size));
         var result = r1.computeUnary(all, l -> innerResult);
 
-        assertEquals(12, result.getValueAt(0, 0.0));
-        assertEquals(18, result.getValueAt(0, 2.0));
+        // inner: sum over the 4 locations of basicSignal (4*2 = 8, then 4*3 = 12),
+        // outer: sum over the 2 locations {0, 2} of the inner result.
+        // (The old values 12/18 assumed location 0 was missing from the signal.)
+        assertEquals(16, result.getValueAt(0, 0.0));
+        assertEquals(24, result.getValueAt(0, 2.0));
     }
 
     private static Function<SpatialModel<Integer>,

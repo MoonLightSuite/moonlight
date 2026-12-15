@@ -65,6 +65,21 @@ public interface DistanceStructure<E, M> {
     boolean isWithinBounds(M d);
 
     /**
+     * Method to assess whether a distance does not exceed the upper bound
+     * of the spatial structure. Unlike {@link #isWithinBounds(Object)},
+     * the lower bound is ignored: this is what algorithms that explore
+     * paths incrementally (e.g. reach) need, since a path shorter than
+     * the lower bound can still be extended into a valid one.
+     *
+     * @param d distance
+     * @return <code>true</code> when <code>d</code> is not above the upper
+     * bound, <code>false</code> otherwise
+     */
+    default boolean isBelowUpperBound(M d) {
+        return isWithinBounds(d);
+    }
+
+    /**
      * @return the distance function used to compute the distance.
      */
     Function<E, M> getDistanceFunction();
