@@ -28,9 +28,11 @@ import io.github.moonlightsuite.moonlight.offline.signal.ParallelSignalCursor;
 import io.github.moonlightsuite.moonlight.offline.signal.SpatialTemporalSignal;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+import java.util.stream.IntStream;
 
 import static io.github.moonlightsuite.moonlight.offline.signal.SignalCursor.isNotCompleted;
 
@@ -71,7 +73,10 @@ public class SpatialOp<S, R> {
 
         while (!Double.isNaN(t) && isNotCompleted(cursor)) {
             DistanceStructure<S, ?> ds = spaceItr.generateDistanceStructure();
-            IntFunction<R> spatialSignal = cursor.getCurrentValue();
+            // The cursor's value is a lazy view on the current position:
+            // it must be read before the cursor moves forward (issue #36).
+            IntFunction<R> spatialSignal =
+                    snapshot(cursor.getCurrentValue(), s.getNumberOfLocations());
             double tNext = cursor.forwardTime();
             addResult(t, tNext, op.apply(spatialSignal, ds));
             spaceItr.forEach(tNext, (itT, itDs) ->
@@ -79,6 +84,12 @@ public class SpatialOp<S, R> {
             );
             t = moveSpatialModel(tNext);
         }
+    }
+
+    private static <R> IntFunction<R> snapshot(IntFunction<R> values,
+                                               int locations) {
+        List<R> copy = IntStream.range(0, locations).mapToObj(values).toList();
+        return copy::get;
     }
 
     private Double moveSpatialModel(@NotNull Double t) {
