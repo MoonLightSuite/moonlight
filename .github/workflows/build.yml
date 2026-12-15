@@ -17,7 +17,7 @@ jobs:
       uses: actions/setup-java@v5
       with:
         java-version: 21
-        distribution: adopt
+        distribution: temurin
         cache: gradle
     - name: build with Gradle
       run: ./gradlew --no-daemon build
@@ -43,7 +43,7 @@ jobs:
       uses: actions/setup-java@v5
       with:
         java-version: 21
-        distribution: adopt
+        distribution: temurin
         cache: gradle
     - name: Restore build cache
       uses: actions/cache/restore@v5
@@ -56,6 +56,9 @@ jobs:
   analyze:
     name: Static code analysis
     needs: test
+    # SonarCloud/Codecov are external services: their failures must not
+    # make the whole build fail (and so block releases)
+    continue-on-error: true
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
@@ -66,7 +69,7 @@ jobs:
       uses: actions/setup-java@v5
       with:
         java-version: 21
-        distribution: adopt
+        distribution: temurin
         cache: gradle
     - name: Restore tests cache
       uses: actions/cache/restore@v5
@@ -89,7 +92,7 @@ jobs:
     - name: Codecov update
       uses: codecov/codecov-action@v5
       with:
-        token: "d76dfcb2-9baa-40e4-b07a-4b2647bcf3c4" # should be moved to ${{ secrets.CODECOV_TOKEN }}
+        token: ${{ secrets.CODECOV_TOKEN }}
         files: "./build/reports/jacoco/testCodeCoverageReport/testCodeCoverageReport.xml"
         flags: unittests # optional
         name: codecov-umbrella # optional

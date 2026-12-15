@@ -2,17 +2,21 @@ name: Publish on Github & Maven Central & Python
 on:
   workflow_run:
     workflows: ["Build & Test & Analyze"]
+    branches: [master]
     types:
       - completed
 
 jobs:
   infer-version:
     name: Compute version
+    # Release only after a successful build of a push on master
+    # (never after a failed build, nor for pull requests)
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.nyx-infer.outputs.version }}
-      newRelease: ${{ steps.nyx-infer.outputs.newVersion }}
-      newVersion: ${{ steps.nyx-infer.outputs.newRelease }}
+      newRelease: ${{ steps.nyx-infer.outputs.newRelease }}
+      newVersion: ${{ steps.nyx-infer.outputs.newVersion }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -44,7 +48,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           java-version: 21
-          distribution: adopt
+          distribution: temurin
           cache: gradle
       - name: Run gradle publish
         run: ./gradlew --no-daemon publishAllPublicationsToMavenCentralRepository --no-configuration-cache
@@ -84,7 +88,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           java-version: 21
-          distribution: adopt
+          distribution: temurin
           cache: gradle
 
       - name: Find and Replace
@@ -99,7 +103,7 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.8'
+          python-version: '3.12'
       - run: pipx install poetry
 
       - name: Publishing setup
