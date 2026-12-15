@@ -1,6 +1,6 @@
 plugins {
     java
-    id("com.github.johnrengelman.shadow") version "8.1.1"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 dependencies {
@@ -21,9 +21,10 @@ fun updateExecutableJar() {
 }
 
 tasks.register<Delete>("clearArtifacts") {
-    project.delete(layout.projectDirectory.dir("src/moonlight/jar"))
-    project.delete(layout.buildDirectory.dir("libs"))
-    project.delete("dist")
+    // delete(...) only registers the targets: they are removed when the task runs
+    delete(layout.projectDirectory.dir("src/moonlight/jar"))
+    delete(layout.buildDirectory.dir("libs"))
+    delete("dist")
 }
 
 tasks.clean {
