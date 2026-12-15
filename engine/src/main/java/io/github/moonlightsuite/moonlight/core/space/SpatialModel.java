@@ -167,11 +167,11 @@ public interface SpatialModel<E> {
 
 
     static Boolean isFull(String[] array) {
-        return !Arrays.stream(array).allMatch(Objects::isNull);
+        return array != null && !Arrays.stream(array).allMatch(Objects::isNull);
     }
 
     static Boolean isFull(double[] array) {
-        return !Arrays.stream(array).allMatch(Objects::isNull);
+        return array != null && array.length > 0;
     }
 
 }

@@ -51,6 +51,11 @@ public class IntManhattanDistanceStructureLazy
     }
 
     @Override
+    public boolean isBelowUpperBound(Integer d) {
+        return d <= upperBound;
+    }
+
+    @Override
     public boolean isWithinBounds(Integer d) {
         return isWithinBounds(d.intValue());
     }

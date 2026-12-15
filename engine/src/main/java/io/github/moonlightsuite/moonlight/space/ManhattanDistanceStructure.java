@@ -54,6 +54,11 @@ public class ManhattanDistanceStructure<E, M>
     }
 
     @Override
+    public boolean isBelowUpperBound(M d) {
+        return distanceDomain.lessOrEqual(d, upperBound);
+    }
+
+    @Override
     public boolean isWithinBounds(M d) {
         return distanceDomain.lessOrEqual(lowerBound, d) &&
                 distanceDomain.lessOrEqual(d, upperBound);

@@ -107,9 +107,9 @@ public class ReachAlgorithm<E, M, R> {
         for (Pair<Integer, E> neighbour : model.previous(l1)) {
             int l2 = neighbour.getFirst();
             M d2 = newDistance(d1, neighbour.getSecond());
-            // Note: old condition was distanceDomain.lessOrEqual(d2, upperBound)
-            // but I think this one is more correct
-            if (distStr.isWithinBounds(d2)) {
+            // Paths shorter than the lower bound must still be extended:
+            // the lower bound is only applied when selecting the result.
+            if (distStr.isBelowUpperBound(d2)) {
                 R value = signalDomain.conjunction(v1,
                         leftSpatialSignal.apply(l2));
                 evaluateReachabilityUpdate(l2, d2, value);
